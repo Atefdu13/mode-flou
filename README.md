@@ -58,7 +58,7 @@ Ton écran à toi ne change pas. L'application en montre une copie floutée dans
 2. Dans ton logiciel de réunion, partage **cette fenêtre**, pas l'écran entier.
 3. Travaille normalement. La fenêtre peut rester cachée derrière les autres, mais ne la réduis pas dans le Dock.
 
-L'œil, en haut de l'écran, sert à arrêter, à relancer et à ouvrir ta liste de **noms à flouter** : clients, collègues, projets, un par ligne.
+L'œil, en haut de l'écran, sert à arrêter, à relancer et à ouvrir ta liste de **noms à flouter**, un par ligne. Les prénoms suivis d'un nom sont déjà reconnus : garde la liste pour les entreprises, les projets et les noms que l'application rate.
 
 > [!IMPORTANT]
 > Si tu partages l'écran entier au lieu de la fenêtre « Écran flouté », rien n'est flouté.
@@ -72,7 +72,7 @@ Ici, par l'application. Pour l'extension, la liste est sur [sa page](extension/R
 | Adresses e-mail et numéros de téléphone | **Messageries, courriel, contacts** : tous les textes et la plupart des photos |
 | Mots de passe, codes reçus, clés d'API, jetons, liens qui contiennent une clé | **Gestionnaires de mots de passe et presse-papiers** (Maccy, 1Password, Bitwarden, Mots de passe) : tous les textes |
 | IBAN, cartes bancaires, numéros de sécurité sociale | **Notifications et widgets** : tous les textes |
-| Montants | **Finder, bureau, fenêtres Ouvrir et Enregistrer** : les noms de dossiers et de fichiers |
+| Prénom suivi d'un nom, même absent de ta liste, et montants | **Finder, bureau, fenêtres Ouvrir et Enregistrer** : les noms de dossiers et de fichiers |
 | Chemins de dossiers et noms de ta liste | **WhatsApp, Telegram, Messenger, Google Drive, Dropbox et OneDrive dans le navigateur** : pareil |
 
 Les boutons et les menus courants restent lisibles, pour que les autres suivent.
@@ -85,7 +85,7 @@ Les boutons et les menus courants restent lisibles, pour que les autres suivent.
 1. **ScreenCaptureKit** donne l'image de l'écran, jusqu'à 20 fois par seconde.
 2. L'application repère les zones qui ont changé et ne relit que celles-là.
 3. **Vision**, la lecture de texte intégrée à macOS, y trouve les mots et leur place. Une seconde lecture, plus rapide, rattrape les lignes que la première a sautées.
-4. Un jeu de règles ([`motifs.js`](extension/motifs.js)) décide de ce qui est confidentiel.
+4. Un jeu de règles ([`motifs.js`](extension/motifs.js)) décide de ce qui est confidentiel. La reconnaissance de noms de macOS y ajoute les personnes ([`Noms.swift`](Sources/Noms.swift)).
 5. Chaque donnée est remplacée par quelques couleurs moyennes. Les lettres n'y sont plus : ce n'est pas un flou qu'on peut défaire.
 
 Le choix qui compte : **une image n'est jamais affichée avant d'avoir été lue.** Un flou posé par-dessus l'écran arrive toujours un peu après la donnée. Ici, c'est l'image qui attend.
@@ -101,7 +101,8 @@ L'application n'ouvre aucune connexion et n'enregistre aucune image. Ta liste de
 À lire avant de lui faire confiance.
 
 - **Ce n'est pas une garantie.** Un mot mal lu peut passer. Pour les vrais secrets, ferme la fenêtre.
-- Un nom qui n'est pas dans ta liste reste lisible, sauf dans les messageries et les dossiers. Un nom ou un e-mail à moitié tapé, ou coupé par le bord d'une fenêtre, aussi.
+- Les noms de personnes ne sont pas tous reconnus, surtout les plus rares. Il faut aussi que macOS ait ses données de langue pour le français. Un prénom seul reste lisible s'il n'est pas dans ta liste. Le nom de ton compte Mac n'est pas flouté. Des noms connus ou des mots avec majuscules peuvent l'être pour rien. L'extension Chrome, elle, ne connaît que ta liste.
+- Un nom ou un e-mail à moitié tapé, ou coupé par le bord d'une fenêtre, reste lisible.
 - Les titres d'onglets et les favoris du navigateur restent lisibles, sauf s'ils contiennent une donnée reconnue.
 - Une image aux couleurs unies peut rester visible dans une messagerie.
 - Seul l'écran principal est montré.
@@ -119,6 +120,7 @@ Du Swift et un fichier de règles, sans dépendance.
 | [`Application.swift`](Sources/Application.swift) | la fenêtre, le menu, la capture |
 | [`Moteur.swift`](Sources/Moteur.swift) | lire ce qui a changé, poser le flou |
 | [`Reperage.swift`](Sources/Reperage.swift) | décider de ce qui est privé, selon l'application |
+| [`Noms.swift`](Sources/Noms.swift) | reconnaître un prénom suivi d'un nom |
 | [`Image.swift`](Sources/Image.swift) | comparer deux images |
 | [`motifs.js`](extension/motifs.js) | les règles : e-mails, clés, IBAN, montants, communes à l'application et à l'extension |
 | [`extension/`](extension) | l'extension Chrome |
@@ -137,7 +139,7 @@ Une donnée qui passe, une application à ajouter ? Ouvre une [issue](https://gi
 
 **Mode flou** blurs private data live while you share your screen. Two downloads, both free: a [Mac app](https://github.com/Atefdu13/mode-flou/releases/latest/download/Mode-flou-Mac.zip) for the whole screen, and a [Chrome extension](https://github.com/Atefdu13/mode-flou/releases/latest/download/Mode-flou-Chrome.zip) for web pages only.
 
-The app reads each frame on your Mac with Apple's Vision framework, finds emails, phone numbers, passwords, API keys, amounts, chat messages, file names and any name you list, and blurs only those spots. You share its "Écran flouté" window instead of your screen. A frame is never shown before it has been read, so private data does not flash by first. Delay is about a tenth of a second. No network, no account, no dependency.
+The app reads each frame on your Mac with Apple's Vision framework, finds emails, phone numbers, passwords, API keys, amounts, chat messages, file names, people's full names and any word you list, and blurs only those spots. You share its "Écran flouté" window instead of your screen. A frame is never shown before it has been read, so private data does not flash by first. Delay is about a tenth of a second. No network, no account, no dependency.
 
 The app is not notarized by Apple: on first launch, allow it in System Settings, Privacy & Security, Open Anyway. To build it yourself: `git clone`, then `./fabriquer.sh` (macOS 14+, Apple command line tools). The interface is in French and the rules target French formats first. Pull requests for other languages are welcome.
 

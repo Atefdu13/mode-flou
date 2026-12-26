@@ -4,7 +4,8 @@ import JavaScriptCore
 /// Décide quels textes sont confidentiels, avec les mêmes règles que l'extension Chrome « Mode flou » (Ressources/motifs.js).
 final class Reperage {
     private let js = JSContext()!
-    private var recents: [(cle: [Character], vu: Date)] = []       // données vues depuis peu : reconnues même si une image est mal lue
+    private let personnes = Noms()
+    private var recents: [(cle: [Character], vu: Date, nom: Bool)] = []       // données vues depuis peu : reconnues même si une image est mal lue
 
     init(regles: URL, noms: String) {
         js.exceptionHandler = { _, e in NSLog("règles : %@", e?.toString() ?? "") }
@@ -62,8 +63,10 @@ final class Reperage {
         plages += Reperage.morceau.matches(in: tout as String, range: entier).filter { Reperage.hasard(tout.substring(with: $0.range)) }.map { ($0.range.location, $0.range.upperBound) }
         let chemins = Reperage.chemin.matches(in: tout as String, range: entier).map { ($0.range.location, $0.range.upperBound) }
         plages += Reperage.adresse.matches(in: tout as String, range: entier).map { ($0.range.location, $0.range.upperBound) }
-        for (d, f) in plages {
-            retenir(tout.substring(with: NSRange(location: d, length: f - d)))
+        let noms = personnes.plages(tout)
+        for (d, f) in noms { retenir(tout.substring(with: NSRange(location: d, length: f - d)), nom: true) }
+        for (d, f) in plages { retenir(tout.substring(with: NSRange(location: d, length: f - d))) }
+        for (d, f) in plages + noms {
             for (debut, t) in debuts where debut < f && debut + t.chaine.utf16.count > d { r.append(t.zone(de: d - debut, a: f - debut)) }
         }
         for (d, f) in chemins { for (debut, t) in debuts where debut < f && debut + t.chaine.utf16.count > d { r.append(t.zone(de: d - debut, a: f - debut)) } }
@@ -73,9 +76,12 @@ final class Reperage {
             for v in ouverts where v.zone.minY > e.zone.midY && v.zone.minY - e.zone.maxY < 1.6 * e.zone.height && abs(v.zone.minX - e.zone.minX) < 1.5 * e.zone.height { r.append(v.zone) }
         }
         let limite = Date(timeIntervalSinceNow: -30); recents.removeAll { $0.vu < limite }
-        for t in ouverts where !recents.isEmpty {
-            let c = Reperage.cle(t.chaine)
-            if recents.contains(where: { communs($0.cle, c) * 10 >= $0.cle.count * 6 }) { r.append(t.zone) }
+        for (debut, t) in debuts where !recents.isEmpty {
+            // Un nom bien lu est déjà masqué seul : on ne cherche que dans le reste de la ligne, pour ne pas la flouter en entier.
+            let reste = NSMutableString(string: t.chaine)
+            for (d, f) in noms { let z = NSIntersectionRange(NSRange(location: d - debut, length: f - d), NSRange(location: 0, length: reste.length)); if d - debut < reste.length, f > debut { reste.replaceCharacters(in: z, with: String(repeating: " ", count: z.length)) } }
+            let c = Reperage.cle(t.chaine), sansNoms = Reperage.cle(reste as String)
+            if recents.contains(where: { communs($0.cle, $0.nom ? sansNoms : c) * 10 >= $0.cle.count * 6 }) { r.append(t.zone) }
         }
         return r
     }
@@ -88,12 +94,12 @@ final class Reperage {
         let u = Array(t.utf8), chiffre = { (c: UInt8) in c < 58 }
         return zip(u, u.dropFirst()).filter { chiffre($0) != chiffre($1) }.count >= 3 && u.contains { $0 > 64 && $0 < 91 } && u.contains { $0 > 96 }
     }
-    private static let chemin = try! NSRegularExpression(pattern: #"(?<![\w.:/])(?:~|[/\\|lI]?(?:Users|Volumes|home|root|private|var|tmp|opt))(?:/[^\s/"'`,;:)]+)+/?"#, options: .caseInsensitive)     // chemin d'un dossier
+    private static let chemin = try! NSRegularExpression(pattern: #"(?<![\w.:/])(?:~|[/\\|lI]?(?:U?sers|V?olumes|home|root|private|var|tmp|opt))(?:/[^\s/"'`,;:)]+)+/?"#, options: .caseInsensitive)     // chemin d'un dossier
     private static let etiquette = try! NSRegularExpression(pattern: #"^\W*(?:(?:votre |nouveau |confirmer le |adresse )?(?:e-?mail|courriel|mot de passe|password|code secret|code pin|pin|cl[ée] (?:api|secr[eè]te|d.acc[eè]s)|api key|secret|token|jeton|iban|bic|num[ée]ro de (?:carte|t[ée]l[ée]phone|s[ée]curit[ée] sociale)|t[ée]l[ée]phone|t[ée]l|mobile|phone|montant|amount|prix|total|solde|salaire|chiffre d.affaires|total (?:ht|ttc)))\W*$"#, options: .caseInsensitive)
     private static func cle(_ t: String) -> [Character] { Array(t.lowercased().filter { $0.isLetter || $0.isNumber }) }
-    private func retenir(_ t: String) {
+    private func retenir(_ t: String, nom: Bool = false) {
         let c = Reperage.cle(t); guard c.count >= 8 else { return }
-        if let i = recents.firstIndex(where: { $0.cle == c }) { recents[i].vu = Date() } else { recents.append((c, Date())); if recents.count > 150 { recents.removeFirst() } }
+        if let i = recents.firstIndex(where: { $0.cle == c }) { recents[i].vu = Date() } else { recents.append((c, Date(), nom)); if recents.count > 150 { recents.removeFirst() } }
     }
     /// Longueur de la plus longue suite commune.
     private func communs(_ a: [Character], _ b: [Character]) -> Int {
