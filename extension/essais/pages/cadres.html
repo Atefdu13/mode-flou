@@ -1,0 +1,12 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><link rel="icon" href="data:,"><title>cadres</title><style>body{font:18px system-ui}iframe{width:430px;height:66px;border:1px solid #999}</style>
+<iframe id="a"></iframe><iframe srcdoc="<p>Srcdoc un.zut@exemple.fr"></iframe><iframe sandbox srcdoc="<p>Bac deux.zut@exemple.fr"></iframe>
+<iframe src="data:text/html,<p>Data trois.zut@exemple.fr"></iframe><iframe id="b"></iframe><iframe id="c"></iframe>
+<iframe id="autre"></iframe><iframe srcdoc="<iframe srcdoc='<p>Double huit.zut@exemple.fr' style='width:380px;height:50px;border:0'></iframe>"></iframe>
+<p>Texte net <span id="fin"></span></p>
+<script>
+  a.contentDocument.body.innerHTML = '<p>Vide quatre.zut@exemple.fr';
+  b.src = URL.createObjectURL(new Blob(['<p>Blob cinq.zut@exemple.fr'], { type: 'text/html' }));
+  c.contentDocument.open(); c.contentDocument.write('<p>Ecrit six.zut@exemple.fr <input value="onze.zut@exemple.fr">'); c.contentDocument.close();
+  autre.src = `http://127.0.0.1:${location.port}/simple.html`;
+  setTimeout(() => { const f = document.createElement('iframe'); f.srcdoc = '<p>Tardif neuf.zut@exemple.fr'; document.body.append(f); const g = document.createElement('iframe'); document.body.append(g); g.contentDocument.body.innerHTML = '<p>Tardif dix.zut@exemple.fr'; }, 100);
+</script></html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Facture de jean.fictif@exemple.fr</title>
+<style>
+  body { font: 17px/1.5 system-ui; margin: 16px; width: 1240px; color: #111; background: #fff; }
+  h2 { font-size: 15px; margin: 12px 0 4px; color: #555; }
+  .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 24px; }
+  .degrade { font-size: 30px; font-weight: 800; background: linear-gradient(90deg, #c00, #00c); background-clip: text; color: transparent; }
+  .ombre { font-size: 24px; color: #fff; text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+  .contour { font-size: 28px; -webkit-text-stroke: 1px #06c; color: #fff; }
+  .maj { text-transform: uppercase; } .maj::first-letter { font-size: 28px; color: #a00; }
+  .sombre { background: #111; color: #eee; padding: 4px 8px; }
+  .colonnes { display: flex; gap: 12px; }
+  .toast { position: fixed; right: 12px; bottom: 12px; background: #063; color: #fff; padding: 8px 12px; z-index: 5; }
+  input, textarea, select { font: inherit; width: 360px; }
+  pre { background: #f3f3f3; margin: 0; padding: 4px; font-size: 15px; } .cle { color: #a31515; }
+  td, th { padding: 0 12px 0 0; text-align: left; }
+  dialog { margin: 0; left: 860px; top: 560px; position: absolute; }
+</style>
+</head>
+<body>
+<h2>Texte</h2>
+<div class="g">
+  <div>Écrire à <b data-s>jean.fictif@exemple.fr</b> demain</div>
+  <div>Lien <a data-s href="mailto:elodie@boite-fictive.fr">elodie@boite-fictive.fr</a></div>
+  <div>Coupé <span data-s><span>marc.invente</span>@<wbr><span>exemple.org</span></span></div>
+  <div>Tél. <span data-s>06 12 34 56 78</span></div>
+  <div>Fixe <span data-s>01.98.76.54.32</span></div>
+  <div>WhatsApp <span data-s>+33 7 98 76 54 32</span></div>
+  <div>Mot de passe : <span data-s>Bidule-4471</span></div>
+  <div>Votre code est <span data-s>482 913</span></div>
+  <div>Seul <span data-s>Tr0ub4dor&amp;Zebre</span></div>
+  <div>Clé <span data-s>sk-proj-Zx81QwErTy72AbCdEf</span></div>
+  <div>Jeton <span data-s>9f8e7d6c5b4a39281706f5e4d3c2b1a0</span></div>
+  <div>Suite <span data-s>aB3dE5fG7hJ9kL2mN4pQ6rS8</span></div>
+  <div>IBAN <span data-s>FR76 3000 1000 0100 0000 0000 123</span></div>
+  <div>Carte <span data-s><span>4111</span> <span>1111</span> <span>1111</span> <span>1111</span></span></div>
+  <div>Total <b data-s>12 480,50 €</b></div>
+  <div>Prix <span data-s><b>3 790</b><sup>€</sup></span></div>
+  <div>Devis <span data-s>$8,250.00</span></div>
+  <div>Client <span data-s>Jean Fictif</span></div>
+  <div>Stagiaire <span data-s>INVENTÉE Élodie</span></div>
+  <div>Société <span data-s>Zorglub</span></div>
+  <div>Adresse web <span data-s style="font-size:13px">https://exemple.fr/api?token=Kp83hVbn29</span></div>
+</div>
+<div class="g">
+  <div class="degrade" data-s>gros@degrade.fr</div>
+  <div class="ombre" data-s>06 55 44 33 22</div>
+  <div class="contour" data-s>9 990 €</div>
+  <div class="maj"><span data-s>maj@exemple.net</span></div>
+  <div class="sombre">Sur fond noir <span data-s>07 11 22 33 44</span></div>
+  <div style="transform:rotate(1.5deg)">Penché <span data-s>kowal.k@exemple.com</span></div>
+</div>
+<table><tr><th>Identifiant</th><td>demo</td><th>Mot de passe</th><td data-s>Soleil2071</td><th>Nom</th><td data-s>Fictif</td><td data-s>Jean</td></tr></table>
+<div class="colonnes"><div>Reste à payer</div><div data-s>6 431</div><div>€</div></div>
+<pre><code>OPENAI_API_KEY=<span class="cle" data-s><span>"sk-</span><span>live9Kq2Wm7Xv4Tz</span><span>"</span></span>
+<span class="cle" data-s>postgres://admin:M0tDeP@base.exemple:5432/prod</span></code></pre>
+
+<h2>Champs</h2>
+<div class="g" id="champs">
+  <label>Courriel <input type="email" value="champ@exemple.fr" data-s></label>
+  <label>Téléphone <input type="tel" value="0644556677" data-s></label>
+  <label>Mot de passe <input type="password" value="MotCache77" data-s></label>
+  <label>Note <input value="voir 06 77 88 99 00" data-s></label>
+  <label>Montant <input type="number" value="15750" data-s></label>
+  <label>Recherche <input type="search" placeholder="ex. vous@exemple.net" data-s></label>
+  <label>Compte <select data-s><option>compte.un@exemple.fr</option><option>compte.deux@exemple.fr</option></select></label>
+  <label>Message <textarea rows="1" data-s>IBAN DE89370400440532013000</textarea></label>
+  <label>Bouton <input type="button" value="Payer 4 321 €" data-s></label>
+</div>
+<div contenteditable="true">Brouillon pour <span data-s>redac.zut@exemple.fr</span>, merci</div>
+
+<h2>Dessins, composants, fenêtres</h2>
+<div class="g">
+  <svg width="380" height="44" style="font-size:20px"><text x="4" y="28">Marge <tspan data-s>18 200 €</tspan></text><text x="190" y="28">Ventes 2026</text></svg>
+  <canvas id="toile" width="380" height="44" data-s data-texte="toile@exemple.fr"></canvas>
+  <mon-compte></mon-compte>
+  <div id="ferme"></div>
+  <details open><summary>Détail</summary><span data-s>repli.zut@exemple.fr</span></details>
+  <div id="tardif"></div>
+</div>
+<div class="toast">Reçu : <span data-s>toast@exemple.fr</span></div>
+<dialog id="fenetre">Fenêtre <span data-s>modale.zut@exemple.fr</span></dialog>
+
+<h2>Texte ordinaire, à laisser lisible</h2>
+<div id="ordinaire" class="g">
+  <div data-ok>Réunion le 25 décembre à 14 h 30</div>
+  <div data-ok>Formation Claude Code avancée</div>
+  <div data-ok>Bonjour Léa Autre et Paul</div>
+  <div data-ok>1 500 stagiaires formés</div>
+  <div data-ok>Version 1.64.1 du logiciel</div>
+  <div data-ok>Se connecter avec Google</div>
+  <label>Recherche <input value="agents et automatisation" data-ok></label>
+  <label>Mot-clé <input name="keyword" value="formation intelligence" data-ok></label>
+</div>
+<script>
+  toile.getContext('2d').font = '22px system-ui'; toile.getContext('2d').fillText('toile@exemple.fr', 4, 30);
+  customElements.define('mon-compte', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = 'Composant <b data-s>ouvert@exemple.fr</b> <input value="0699887766" data-s style="width:140px;font:inherit">'; } });
+  const r = ferme.attachShadow({ mode: 'closed' }); r.innerHTML = 'Fermé <b data-s>ferme@exemple.fr</b>'; window.racineFermee = r;
+  fenetre.showModal();
+  // Ce qui arrive après coup
+  window.ajouter = () => {
+    const d = (h) => { const e = document.createElement('div'); e.innerHTML = h; return e.firstElementChild; };
+    tardif.append(d('<p style="margin:0">Message de <span data-s>tardif@exemple.fr</span></p>'));
+    tardif.insertAdjacentHTML('beforeend', '<p style="margin:0">Appeler <i data-s>06 01 02 03 04</i> <input data-s id="rempli" style="width:200px"></p>');
+    rempli.value = 'rempli@exemple.fr';
+    document.querySelector('[data-ok]').firstChild.data = 'Réunion avec change@exemple.fr'; document.querySelector('[data-ok]').dataset.s = ''; document.querySelector('[data-ok]').dataset.texte = 'change@exemple.fr'; delete document.querySelector('[data-ok]').dataset.ok;
+    const h = document.createElement('div'); tardif.append(h); h.attachShadow({ mode: 'closed' }).innerHTML = '<span>Racine tardive ombre@exemple.fr</span>';
+  };
+</script>
+</body>
+</html>

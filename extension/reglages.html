@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mode flou : noms à flouter</title>
+  <link rel="stylesheet" href="contenu.css">
+  <link rel="stylesheet" href="reglages.css">
+  <!-- La page de réglages se floute aussi, comme les autres. -->
+  <script src="motifs.js"></script>
+  <script src="contenu.js"></script>
+  <script type="module" src="reglages.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Mode flou</h1>
+    <p>Un clic sur l’œil<span id="raccourci" hidden>, ou <kbd></kbd></span> : le flou s’allume ou se coupe.</p>
+    <label for="noms">Noms à flouter</label>
+    <p id="aide">Un nom par ligne : clients, stagiaires, entreprises. La liste reste dans ce Chrome.</p>
+    <textarea id="noms" name="noms-secret" rows="14" autocomplete="off" spellcheck="false" aria-describedby="aide"></textarea>
+    <p id="etat" role="status"></p>
+  </main>
+</body>
+</html>

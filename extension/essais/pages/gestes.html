@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Gestes</title>
+<style>body{font:20px/1.6 system-ui;margin:16px;width:900px}input,textarea,select,button{font:inherit;width:420px}#d,#libre{border:1px solid #999;padding:6px;min-height:30px} ::selection{color:#fff!important;background:#06c!important}</style></head><body>
+<form action="/recu" method="get"><input id="a" name="recherche"><textarea id="b" name="note" rows="2"></textarea><button id="envoyer">Envoyer</button></form>
+<div id="d" contenteditable></div>
+<input id="mdp" type="password" value=""><button id="oeil" onclick="mdp.type=mdp.type==='password'?'text':'password'">Voir</button>
+<p>Écrire à <a id="lien" href="#ok" onclick="window.clics=(window.clics||0)+1">lien.fictif@exemple.fr</a> ou <span id="tel">06 12 34 56 78</span></p>
+<select id="liste"><option>Choisir</option><option>premier.zut@exemple.fr</option><option>deuxieme.zut@exemple.fr</option></select>
+<select id="simple"><option>Pomme</option><option>Poire</option></select>
+<div id="libre">Bonjour à tous</div>
+</body></html>

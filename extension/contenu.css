@@ -1,0 +1,31 @@
+/* Ces règles ne font rien tant que contenu.js n'a rien marqué : mode coupé, la page est intacte. */
+
+/* Le texte confidentiel : lettres invisibles, remplacées par leur ombre diffuse sur un fond gris. */
+::highlight(mode-flou) {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke-color: transparent;
+  background-color: #b9bcc2;
+  text-shadow: 0 0 .7em rgb(40 44 52 / .8);
+}
+
+/* Sélectionner ou rechercher un texte flouté ne doit pas le faire réapparaître. */
+:root[data-mode-flou] ::selection {
+  color: currentColor !important;
+  -webkit-text-fill-color: currentColor !important;
+  fill: currentColor !important;
+  text-shadow: none !important;
+}
+:root[data-mode-flou] ::search-text { color: currentColor !important; }
+:root[data-mode-flou] ::target-text { color: currentColor !important; }
+
+/* Page pas encore analysée : rien ne s'affiche. */
+:root[data-mode-flou="attente"],
+:root[data-mode-flou="attente"] * { visibility: hidden !important; }
+
+/* Messageries : photos de profil, images et vidéos reçues, sans toucher au reste de la page. */
+:root[data-mode-flou-images] :is(img, video, canvas, [style*="background-image"]:not(:has(input, [contenteditable]))) { filter: blur(40px) !important; clip-path: inset(0) !important; }
+
+/* Liste déroulante avec des données : le menu du Mac ne se floute pas, on utilise celui de la page. */
+select[data-mode-flou],
+select[data-mode-flou]::picker(select) { appearance: base-select !important; }

@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light dark;
+  font: 1.125rem/1.5 system-ui, sans-serif;
+  color: light-dark(#1c1f23, #e8eaed);
+  background: light-dark(#ffffff, #1b1d20);
+}
+main { max-width: 34rem; margin: 3rem auto; padding: 0 1.25rem; }
+h1 { font-size: 1.75rem; margin: 0 0 .5rem; }
+p { margin: 0 0 1.75rem; }
+kbd { font: inherit; padding: .05em .4em; border: 1px solid light-dark(#8a9099, #7b828c); border-radius: .3em; }
+label { display: block; font-weight: 600; }
+#aide { margin: 0 0 .5rem; font-size: 1rem; color: light-dark(#4b5159, #b4bac2); }
+textarea {
+  box-sizing: border-box; width: 100%; padding: .75rem; resize: vertical;
+  font: inherit; color: inherit; background: light-dark(#f7f8f9, #25282c);
+  border: 1px solid light-dark(#7b828c, #8a9099); border-radius: .5rem;
+}
+textarea:focus-visible { outline: 3px solid light-dark(#15803d, #4ade80); outline-offset: 2px; }
+#etat { min-height: 1.5em; margin: .5rem 0 0; color: light-dark(#15803d, #4ade80); }

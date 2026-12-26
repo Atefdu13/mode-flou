@@ -1,11 +1,11 @@
 <p align="center"><img src="docs/icone.png" width="96" alt=""></p>
 <h1 align="center">Mode flou</h1>
 <p align="center"><b>Partage ton écran. Garde tes données pour toi.</b><br>
-Une petite application Mac qui floute en direct les mots de passe, les noms, les messages et les montants, partout sur l'écran.</p>
+Une application Mac et une extension Chrome qui floutent en direct les mots de passe, les noms, les messages et les montants.</p>
 
 <p align="center"><img src="docs/demo.gif" alt="Un écran avec des clients, un terminal et une messagerie. Le même écran, vu par les autres, avec chaque donnée privée floutée." width="900"></p>
 
-<p align="center"><a href="#installer">Installer</a> · <a href="#ce-qui-est-flouté">Ce qui est flouté</a> · <a href="#comment-ça-marche">Comment ça marche</a> · <a href="#les-limites">Les limites</a> · <a href="#in-english">In English</a></p>
+<p align="center"><a href="#choisir">Télécharger</a> · <a href="#installer-lapplication-mac">Installer</a> · <a href="#ce-qui-est-flouté">Ce qui est flouté</a> · <a href="#comment-ça-marche">Comment ça marche</a> · <a href="#les-limites">Les limites</a> · <a href="#in-english">In English</a></p>
 
 ## Pourquoi
 
@@ -13,11 +13,33 @@ Je donne des formations en partageant mon écran pendant des heures. Il suffit d
 
 Couper le partage à chaque fois ? On oublie. Flouter la vidéo après coup ? En direct, c'est trop tard.
 
-Alors l'application lit l'écran avant les autres. Elle floute l'e-mail, pas la page. Le montant, pas le tableau. On continue à suivre ce que tu montres.
+Alors Mode flou lit l'écran avant les autres. Il floute l'e-mail, pas la page. Le montant, pas le tableau. On continue à suivre ce que tu montres.
 
-## Installer
+## Choisir
 
-Il faut un Mac sous macOS 14 ou plus récent, et les outils d'Apple (`xcode-select --install`, gratuit).
+| | [**Application Mac**](https://github.com/Atefdu13/mode-flou/releases/latest/download/Mode-flou-Mac.zip) | [**Extension Chrome**](https://github.com/Atefdu13/mode-flou/releases/latest/download/Mode-flou-Chrome.zip) |
+|---|---|---|
+| Ce qu'elle floute | Tout l'écran : applications, bureau, navigateur | Les pages ouvertes dans Chrome |
+| Ce que tu partages | La fenêtre « Écran flouté » | L'onglet ou la fenêtre de Chrome |
+| Ton écran à toi | Ne change pas | Est flouté aussi |
+| Il te faut | Un Mac à puce Apple, macOS 14 ou plus récent | Chrome 140 ou plus récent |
+| Télécharger | [Mode-flou-Mac.zip](https://github.com/Atefdu13/mode-flou/releases/latest/download/Mode-flou-Mac.zip) | [Mode-flou-Chrome.zip](https://github.com/Atefdu13/mode-flou/releases/latest/download/Mode-flou-Chrome.zip) |
+| Mode d'emploi | Juste en dessous | [Page de l'extension](extension/README.md) |
+
+Tu ne montres que des pages web ? L'extension suffit. Tu passes d'une application à l'autre ? Prends l'application. Les deux sont gratuites.
+
+## Installer l'application Mac
+
+1. Télécharge [Mode-flou-Mac.zip](https://github.com/Atefdu13/mode-flou/releases/latest/download/Mode-flou-Mac.zip), ouvre-le, puis glisse **Mode flou** dans tes Applications.
+2. Ouvre-la. macOS la bloque la première fois, parce qu'elle n'est pas passée par le contrôle payant d'Apple. Clique « Terminé », surtout pas « Placer dans la corbeille ». Va ensuite dans Réglages Système, « Confidentialité et sécurité », descends, clique « Ouvrir quand même », puis confirme.
+3. macOS demande l'autorisation d'enregistrer l'écran. Accepte, puis quitte et rouvre l'application.
+
+Le tout premier démarrage peut prendre une minute, le temps que macOS prépare la lecture de texte.
+
+<details>
+<summary>Tu préfères la fabriquer toi-même, ou ton Mac a une puce Intel</summary>
+
+Il faut les outils d'Apple (`xcode-select --install`, gratuit). Je ne l'ai pas essayée sur un Mac Intel.
 
 ```bash
 git clone https://github.com/Atefdu13/mode-flou.git
@@ -26,9 +48,9 @@ cd mode-flou
 open "Mode flou.app"
 ```
 
-Au premier lancement, macOS demande l'autorisation d'enregistrer l'écran. Accepte, puis quitte et rouvre l'application. Le tout premier démarrage peut prendre une minute, le temps que macOS prépare la lecture de texte.
+</details>
 
-## S'en servir
+## Se servir de l'application
 
 Ton écran à toi ne change pas. L'application en montre une copie floutée dans sa propre fenêtre, et c'est elle que tu partages.
 
@@ -42,6 +64,8 @@ L'œil, en haut de l'écran, sert à arrêter, à relancer et à ouvrir ta liste
 > Si tu partages l'écran entier au lieu de la fenêtre « Écran flouté », rien n'est flouté.
 
 ## Ce qui est flouté
+
+Ici, par l'application. Pour l'extension, la liste est sur [sa page](extension/README.md#ce-qui-est-flouté).
 
 | Partout | Dans certaines applications |
 |---|---|
@@ -61,7 +85,7 @@ Les boutons et les menus courants restent lisibles, pour que les autres suivent.
 1. **ScreenCaptureKit** donne l'image de l'écran, jusqu'à 20 fois par seconde.
 2. L'application repère les zones qui ont changé et ne relit que celles-là.
 3. **Vision**, la lecture de texte intégrée à macOS, y trouve les mots et leur place. Une seconde lecture, plus rapide, rattrape les lignes que la première a sautées.
-4. Un jeu de règles ([`motifs.js`](Ressources/motifs.js)) décide de ce qui est confidentiel.
+4. Un jeu de règles ([`motifs.js`](extension/motifs.js)) décide de ce qui est confidentiel.
 5. Chaque donnée est remplacée par quelques couleurs moyennes. Les lettres n'y sont plus : ce n'est pas un flou qu'on peut défaire.
 
 Le choix qui compte : **une image n'est jamais affichée avant d'avoir été lue.** Un flou posé par-dessus l'écran arrive toujours un peu après la donnée. Ici, c'est l'image qui attend.
@@ -77,7 +101,7 @@ L'application n'ouvre aucune connexion et n'enregistre aucune image. Ta liste de
 À lire avant de lui faire confiance.
 
 - **Ce n'est pas une garantie.** Un mot mal lu peut passer. Pour les vrais secrets, ferme la fenêtre.
-- Un nom qui n'est pas dans ta liste reste lisible, sauf dans les messageries et les dossiers. Un nom à moitié tapé, ou coupé par le bord d'une fenêtre, aussi.
+- Un nom qui n'est pas dans ta liste reste lisible, sauf dans les messageries et les dossiers. Un nom ou un e-mail à moitié tapé, ou coupé par le bord d'une fenêtre, aussi.
 - Les titres d'onglets et les favoris du navigateur restent lisibles, sauf s'ils contiennent une donnée reconnue.
 - Une image aux couleurs unies peut rester visible dans une messagerie.
 - Seul l'écran principal est montré.
@@ -96,7 +120,8 @@ Du Swift et un fichier de règles, sans dépendance.
 | [`Moteur.swift`](Sources/Moteur.swift) | lire ce qui a changé, poser le flou |
 | [`Reperage.swift`](Sources/Reperage.swift) | décider de ce qui est privé, selon l'application |
 | [`Image.swift`](Sources/Image.swift) | comparer deux images |
-| [`motifs.js`](Ressources/motifs.js) | les règles : e-mails, clés, IBAN, montants |
+| [`motifs.js`](extension/motifs.js) | les règles : e-mails, clés, IBAN, montants, communes à l'application et à l'extension |
+| [`extension/`](extension) | l'extension Chrome |
 | [`essais/`](essais) | de faux écrans, passés dans l'application puis relus pour vérifier que rien ne se lit |
 
 Pour lancer les essais, il faut Node et Chrome :
@@ -110,9 +135,11 @@ Une donnée qui passe, une application à ajouter ? Ouvre une [issue](https://gi
 
 ## In English
 
-**Mode flou** is a small macOS app that blurs private data live, across your whole screen, while you share it. It reads each frame on your Mac with Apple's Vision framework, finds emails, phone numbers, passwords, API keys, amounts, chat messages, file names and any name you list, and blurs only those spots. You share its "Écran flouté" window instead of your screen. A frame is never shown before it has been read, so private data does not flash by first. Delay is about a tenth of a second. No network, no account, no dependency.
+**Mode flou** blurs private data live while you share your screen. Two downloads, both free: a [Mac app](https://github.com/Atefdu13/mode-flou/releases/latest/download/Mode-flou-Mac.zip) for the whole screen, and a [Chrome extension](https://github.com/Atefdu13/mode-flou/releases/latest/download/Mode-flou-Chrome.zip) for web pages only.
 
-To build it: `git clone`, then `./fabriquer.sh` (macOS 14+, Apple command line tools). The interface is in French and the rules target French formats first. Pull requests for other languages are welcome.
+The app reads each frame on your Mac with Apple's Vision framework, finds emails, phone numbers, passwords, API keys, amounts, chat messages, file names and any name you list, and blurs only those spots. You share its "Écran flouté" window instead of your screen. A frame is never shown before it has been read, so private data does not flash by first. Delay is about a tenth of a second. No network, no account, no dependency.
+
+The app is not notarized by Apple: on first launch, allow it in System Settings, Privacy & Security, Open Anyway. To build it yourself: `git clone`, then `./fabriquer.sh` (macOS 14+, Apple command line tools). The interface is in French and the rules target French formats first. Pull requests for other languages are welcome.
 
 ## Qui
 

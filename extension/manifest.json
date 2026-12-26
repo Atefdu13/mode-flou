@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Mode flou",
+  "version": "1.1",
+  "description": "Un clic floute les données confidentielles affichées dans Chrome. Rien ne sort de l'ordinateur.",
+  "minimum_chrome_version": "140",
+  "permissions": ["storage", "scripting", "browsingData"],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'"
+  },
+  "background": { "service_worker": "fond.js" },
+  "icons": {
+    "16": "icones/marche-16.png",
+    "32": "icones/marche-32.png",
+    "48": "icones/marche-48.png",
+    "128": "icones/marche-128.png"
+  },
+  "action": {
+    "default_title": "Mode flou coupé. Cliquer pour l'allumer.",
+    "default_icon": { "16": "icones/arret-16.png", "32": "icones/arret-32.png" }
+  },
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+F" } }
+  },
+  "options_ui": { "page": "reglages.html", "open_in_tab": true },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["motifs.js", "contenu.js"],
+      "css": ["contenu.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ]
+}
